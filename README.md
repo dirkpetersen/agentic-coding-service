@@ -1,6 +1,6 @@
-# Agentic Coding Service — University EDU
+# Agentic Coding Service — university.edu
 
-An end-to-end service providing agentic coding capabilities to students and researchers at University EDU.
+An end-to-end service providing agentic coding capabilities to students and researchers at university.edu.
 
 ---
 
@@ -21,7 +21,7 @@ An end-to-end service providing agentic coding capabilities to students and rese
 
 ## Service Overview
 
-University EDU will deliver a managed agentic coding service to its population of students and researchers. The service covers the full lifecycle of agentic coding adoption: tool provisioning, training, financial management (chargebacks), security, convenience features, budget controls, advertising, and automation.
+university.edu will deliver a managed agentic coding service to its population of students and researchers. The service covers the full lifecycle of agentic coding adoption: tool provisioning, training, financial management (chargebacks), security, convenience features, budget controls, advertising, and automation.
 
 ## Requirements Classification
 
@@ -48,7 +48,7 @@ The service spans the following functional domains:
 
 ## Infrastructure Landscape
 
-University EDU may leverage any combination of the following:
+university.edu may leverage any combination of the following:
 
 ### Cloud Providers
 - **Microsoft Azure** (primary for Phase 1)
@@ -92,9 +92,18 @@ University EDU may leverage any combination of the following:
 - **Simplified chargeback mechanism** — charges submitted to Banner via CSV file imports (flat-file integration)
 - **Basic security settings** — access controls, API key management, and baseline security configuration for the shared Azure subscription
 
+**Chargeback Workflow — User-to-Budget Mapping:**
+
+Users are provisioned in a flat structure. Each user entry is associated with a **budget number / index** that determines where their usage costs are charged. At billing time the following process occurs:
+
+1. **Track** — Individual user consumption is recorded against the shared Azure subscription.
+2. **Aggregate** — All user charges are rolled up by budget number / index, producing a total cost per index for the billing period.
+3. **Notify** — The aggregated total for each budget number / index is sent to the responsible **principal investigator (PI) or budget owner** for review.
+4. **Submit** — After review, the charges are submitted to the billing system (Banner) via CSV file import.
+
 **Chargeback Risk — Budget/Index Validation (Phase 1 Critical Concern):**
 
-University EDU is currently transitioning from Banner to Workday. In Phase 1, chargebacks will be processed through Banner. The key risk is **funds management**: if a budget number / index provided by a department or PI does not have sufficient funding, the IT department will have already incurred the expense (e.g., the Azure bill has been paid), but the charge cannot be posted to the index. In this scenario, the IT department absorbs the loss. Phase 1 must therefore ensure that the chargeback mechanism includes validation or controls to mitigate this risk before services are consumed.
+university.edu is currently transitioning from Banner to Workday. In Phase 1, chargebacks will be processed through Banner. The key risk is **funds management**: if a budget number / index provided by a department or PI does not have sufficient funding, the IT department will have already incurred the expense (e.g., the Azure bill has been paid), but the charge cannot be posted to the index. In this scenario, the IT department absorbs the loss. Phase 1 must therefore ensure that the chargeback mechanism includes validation or controls to mitigate this risk before services are consumed.
 
 ### Phase 2 — Extended POC (Tool Diversity)
 
